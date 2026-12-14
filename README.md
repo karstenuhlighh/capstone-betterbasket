@@ -1,3 +1,13 @@
+# BetterBasket
+
+Capstone Gruppe 2 (Neuronale Nelken): Andreas, Justus, Karsten.
+
+Empfehlungen für ähnliche, aber bessere Lebensmittel nach eigenem Ziel (z. B. weniger Zucker, mehr Protein), auf Basis von [Open Food Facts](https://world.openfoodfacts.org/).
+
+**Schnellstart:** `uv sync`, dann `pd.read_parquet("data/off_de.parquet")`. Details zu den Daten in [data/README.md](data/README.md).
+
+---
+
 # Machine Learning Project Template
 
 A starting point for your team machine learning project. The repository ships an example notebook that trains a simple model with minimal cleaning and feature selection. Use it as scaffolding, then build your own project on top of it.

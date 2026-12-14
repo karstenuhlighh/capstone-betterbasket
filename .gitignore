@@ -139,3 +139,6 @@ dmypy.json
 # nbdime Stuff
 .gitattributes
 
+
+# BetterBasket: kompletter Open-Food-Facts-Export (7,85 GB), nur lokal
+data/raw/
