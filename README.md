@@ -6,6 +6,16 @@ Empfehlungen für ähnliche, aber bessere Lebensmittel nach eigenem Ziel (z. B. 
 
 **Schnellstart:** `uv sync`, dann `pd.read_parquet("data/off_de.parquet")`. Details zu den Daten in [data/README.md](data/README.md).
 
+**Prototyp starten:** `uv sync`, dann `uv run streamlit run app/streamlit_app.py` und http://localhost:8501 öffnen.
+
+| Ordner | Inhalt |
+|---|---|
+| [betterbasket/](betterbasket/) | Modul: Daten bereinigen, Ähnlichkeit (TF-IDF), Varianten B0/B1/M1/M2, Auswertung |
+| [app/](app/) | Streamlit-Oberfläche des Prototyps |
+| [notebooks/](notebooks/) | Durchstich mit Beispielen und Variantenvergleich |
+| [eda/](eda/) | EDA-Notebooks |
+| [ki-antworten/](ki-antworten/) | KI-Antworten im Vergleich, Anzeige: https://karstenuhlighh.github.io/capstone-betterbasket/ |
+
 ---
 
 # Machine Learning Project Template
