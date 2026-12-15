@@ -1,0 +1,55 @@
+Kategorie;Nährwert;n;Median;Beste 10 %;Gewinn %;unsicher;Rang
+Brotaufstriche (alle);Protein;7850;2,2;16,0;27,6;False;1
+Brotaufstriche (alle);Ballaststoffe;4704;1,9;7,7;19,3;False;2
+Brotaufstriche (alle);ges. Fett;7711;2,8;0,0;14,0;False;3
+Brotaufstriche (alle);Energie;7899;302,0;159,0;7,2;False;4
+Brotaufstriche (alle);Zucker;7865;6,5;0,5;6,7;False;5
+Brotaufstriche (alle);Salz;7405;0,2;0,0;3,3;False;6
+Brötchen;Ballaststoffe;342;4,3;6,9;8,7;False;1
+Brötchen;Protein;436;8,9;11,0;4,2;False;2
+Brötchen;Salz;432;1,2;1,0;3,7;False;3
+Brötchen;Zucker;432;3,0;1,4;1,8;False;4
+Brötchen;ges. Fett;430;0,5;0,2;1,5;False;5
+Brötchen;Energie;436;258,0;238,5;1,0;False;6
+Erfrischungsgetränke;Zucker;2253;6,9;0,0;7,7;False;1
+Erfrischungsgetränke;Energie;2279;29,0;1,0;1,4;False;2
+Erfrischungsgetränke;Protein;2227;0,0;0,5;1,0;False;3
+Erfrischungsgetränke;Ballaststoffe;707;0,0;0,2;0,8;False;4
+Erfrischungsgetränke;Salz;2075;0,0;0,0;0,2;False;5
+Erfrischungsgetränke;ges. Fett;2118;0,0;0,0;0,0;False;6
+Frühstücksflocken;Zucker;3357;14,0;1,0;14,4;False;1
+Frühstücksflocken;Ballaststoffe;2914;8,4;11,0;8,7;False;2
+Frühstücksflocken;Protein;3387;10,4;14,0;7,2;False;3
+Frühstücksflocken;ges. Fett;3336;1,5;0,4;5,5;False;4
+Frühstücksflocken;Energie;3387;386,0;347,0;1,9;False;5
+Frühstücksflocken;Salz;3159;0,1;0,0;1,5;False;6
+Joghurt;Zucker;3238;11,3;3,9;8,2;False;1
+Joghurt;ges. Fett;3198;2,0;0,5;7,5;False;2
+Joghurt;Ballaststoffe;1248;0,6;1,9;4,3;False;3
+Joghurt;Protein;3266;3,6;5,3;3,4;False;4
+Joghurt;Energie;3274;92,0;58,0;1,7;False;5
+Joghurt;Salz;3065;0,1;0,1;0,7;False;6
+Müsli;Ballaststoffe;1405;8,5;11,9;11,3;False;1
+Müsli;Zucker;1585;15,5;5,5;11,1;False;2
+Müsli;ges. Fett;1578;2,7;1,0;8,5;False;3
+Müsli;Protein;1592;10,6;13,0;4,8;False;4
+Müsli;Energie;1593;411,0;351,1;3,0;False;5
+Müsli;Salz;1529;0,1;0,0;1,5;False;6
+Müsliriegel;Zucker;502;25,0;1,6;26,0;False;1
+Müsliriegel;ges. Fett;501;4,9;1,4;17,5;False;2
+Müsliriegel;Ballaststoffe;424;5,6;10,6;16,7;False;3
+Müsliriegel;Protein;504;7,6;12,6;9,9;False;4
+Müsliriegel;Salz;494;0,3;0,0;4,7;False;5
+Müsliriegel;Energie;504;420,0;348,3;3,6;False;6
+Nuss-Nougat-Creme;Zucker;271;48,0;29,0;21,1;False;1
+Nuss-Nougat-Creme;Ballaststoffe;196;4,0;7,8;12,5;False;2
+Nuss-Nougat-Creme;ges. Fett;269;7,2;5,0;11,0;False;3
+Nuss-Nougat-Creme;Protein;271;6,3;10,8;9,0;False;4
+Nuss-Nougat-Creme;Salz;267;0,1;0,0;1,5;False;5
+Nuss-Nougat-Creme;Energie;271;559,0;530,0;1,4;False;6
+Süße Aufstriche;Zucker;3283;51,0;25,5;28,3;False;1
+Süße Aufstriche;Protein;3245;0,6;7,0;12,9;False;2
+Süße Aufstriche;Ballaststoffe;1943;1,3;4,8;11,7;False;3
+Süße Aufstriche;Energie;3281;258,0;162,0;4,8;False;4
+Süße Aufstriche;ges. Fett;3145;0,1;0,0;0,5;False;5
+Süße Aufstriche;Salz;2965;0,0;0,0;0,3;False;6
