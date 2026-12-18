@@ -52,6 +52,26 @@ Notebook: `eda/karsten_b1_b2_machbarkeit.ipynb`. Datenbasis `data/off_de.parquet
 
 **Vorschlag (nicht entschieden):** B2 als ML-Kernmodell, B1 als Helfer für den Recommender (Vorschlagsliste mit drei Gruppen), nicht als Zulieferer für B2. Nächste Schritte: prüfen, was Produkte ohne Gruppe für B2 schwerer macht, Stichprobe von Hand für B1, Lernkurve und Tuning für B2.
 
+## Vorschlag Justus: angepasster Gesamtplan (18.12.)
+
+Quelle: `ki-antworten/261218_Justus_Machbarkeit-Gesamtplan.md`. Antwort auf den Teamplan „erst Datensatz per ML auffüllen, dann NOVA, dann Recommender“. Noch nicht entschieden.
+
+**Kern:** Machbar, aber anders als geplant. Kernwerte und Ballaststoffe aus der Zutatenliste helfen wenig, weil die Zutaten gerade bei den Produkten fehlen, die man gewinnen will. NOVA aus Zutaten wäre ein Zirkelschluss (Open Food Facts berechnet NOVA per Regel aus den Zutaten).
+
+| Schritt | Modell | Eingabe | Wer profitiert |
+|---|---|---|---|
+| 1a | Kategorie | Name (+ Nährwerte, + Zutaten falls da) | rund 63.000 Produkte ohne Kategorie |
+| 1b | Nutri-Score | Formel auf Kategorie und Nährwerten (kein ML) | dieselben Produkte |
+| 1c | Ballaststoffe | Nährwerte, Energielücke, Kategorie (Karstens Modell) | rund 88.000 ohne Wert |
+| 2 | NOVA | Nährwerte und Name, ohne Zutaten und Zusatzstoffe | rund 91.000 ohne Zutaten |
+| 3 | Recommender | Nutri-Score, NOVA, Präferenzen, Kennzeichnung „gemessen/geschätzt“ | |
+
+- **Wichtigster Befund:** Ohne Kategorie gibt es keinen Nutri-Score. Die Kategorie-Vorhersage macht damit rund 63.000 Produkte bewertbar. Der Obst- und Gemüseanteil für die Formel muss zusätzlich geschätzt werden.
+- **Kernwerte aus Zutaten:** nur 16.730 Produkte profitieren, Fehler groß (80 kcal, 6 g Fett). Streichen oder Nebenexperiment.
+- **Regeln:** Nie auf geschätzten Werten trainieren. Vegan und Allergene über Regeln, unbekannt gilt nicht als erlaubt.
+- **Erwartung:** Recommender wächst von rund 93.000 auf grob 180.000 bis 190.000 Produkte (Schätzung, nicht durchgerechnet).
+- **Zeitrisiko:** Wird es knapp, fallen die Kernwerte aus Zutaten als Erstes weg.
+
 ## Getroffene Entscheidungen
 
 | Datum | Entscheidung | Wer |
@@ -76,7 +96,7 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 ## KI-Antworten
 
 <!-- KI-UEBERSICHT:START -->
-12 Dateien (10 offen). Automatisch erzeugt mit `scripts/ki_uebersicht.py`, nicht von Hand ändern.
+14 Dateien (12 offen). Automatisch erzeugt mit `scripts/ki_uebersicht.py`, nicht von Hand ändern.
 
 | Datum | Person | Frage bzw. Inhalt | Thema | Status |
 |---|---|---|---|---|
@@ -89,7 +109,9 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 | 17.12.2026 | Justus | [Pipeline Struktur](ki-antworten/261217_Justus_Pipeline-Struktur.pdf) | Anhang | – |
 | 17.12.2026 | Karsten | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261217_Karsten_ML-Use-Cases.md) | Modell | offen |
 | 18.12.2026 | Andi | [Wir laufen mit BetterBasket Gefahr, eher eine Datenanalyse als ein Data-Science-Projekt zu bauen. Welche andere Value Proposition auf Basis von Open Food Facts erlaubt echte Machine-Learning-Modelle mit spannendem Nutzen?](ki-antworten/261218_Andi_Neue-Value-Proposition.md) | Konzept | offen |
+| 18.12.2026 | Justus | [Wie gut lässt sich die Kategorie aus Produktname, Zutaten und Nährwerten vorhersagen, jeweils einzeln und kombiniert?](ki-antworten/261218_Justus_B1-Merkmalsvergleich.md) | Modell | offen |
 | 18.12.2026 | Justus | [Kann man die Kernwerte und die Kategorien anhand der Zutatenliste vorhersagen, wenn wir den "vollständigen" Datensatz als Trainingsdaten nehmen?](ki-antworten/261218_Justus_Kernwerte-und-Kategorie-aus-Zutaten.md) | Modell | offen |
+| 18.12.2026 | Justus | ["Schritt 1: Datensatz mit ML auffüllen (Kernwerte aus Zutaten, Kategorie aus Zutaten und Name, Ballaststoffe aus Zutaten). Schritt 2: NOVA mit ML auf dem aufgefüllten Datensatz vorhersagen und mit Nutri-Score und persönlichen Präferenzen in einen Recommender einbauen. Ist das mit dem vorhandenen Datensatz machbar, und inwieweit macht das Auffüllen mit ML Sinn?"](ki-antworten/261218_Justus_Machbarkeit-Gesamtplan.md) | Konzept | offen |
 | 18.12.2026 | Karsten | [Taugen B1 (Kategorie vorhersagen) und B2 (Ballaststoffe schätzen) als überwachtes ML-Kernmodell?](ki-antworten/261218_Karsten_B1-B2-Machbarkeit.md) | Modell | offen |
 | 18.12.2026 | Maxi | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261218_Maxi_ML-Ideen.md) | Modell | offen |
 <!-- KI-UEBERSICHT:ENDE -->
