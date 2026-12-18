@@ -19,9 +19,9 @@ Stand: Freitag, 18.12.2026, Tag 5 von 15 laut Zeitplan (Ende Woche 1)
 
 | Person | Aufgabe | Stand |
 |---|---|---|
-| Andi | B3 Verarbeitungsgrad (NOVA) aus Nährwerten, B7 Datenfehler finden | gestartet 18.12. |
-| Karsten | Arbeitsgrundlage (dieser Ordner, Übersicht), danach Produktschicht und B2 Ballaststoffe | Vorschlag |
-| Justus | Kalibrierung und SHAP für das NOVA-Modell, eventuell B1 Kategorie | Vorschlag, Justus ist am 18.12. vormittags nicht da |
+| Andi | B3 Verarbeitungsgrad (NOVA) aus Nährwerten und B7 Datenfehler finden: Machbarkeit prüfen | 18.12. vormittags |
+| Karsten | B1 Kategorie vorhersagen und B2 Ballaststoffe schätzen: Machbarkeit prüfen | 18.12. vormittags |
+| Justus | Kalibrierung und SHAP für das NOVA-Modell | Vorschlag, Justus ist am 18.12. vormittags nicht da |
 
 Bezeichnungen B1 bis B7 siehe `ki-antworten/261217_Karsten_ML-Use-Cases.md`.
 
@@ -86,7 +86,7 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 | W2 | Feature-Pipeline | teilweise: TF-IDF auf Name und Zutaten | `betterbasket/similarity.py` |
 | W2 | Clustering | offen (Entscheidung 3) | |
 | W2 | KNN und Gewichte tunen | KNN erledigt, Tuning offen | |
-| W2 | Kernmodell (NOVA o. ä.) | gestartet (Andi) | |
+| W2 | Kernmodell (NOVA o. ä.) | Machbarkeit wird geprüft: B3/B7 (Andi), B1/B2 (Karsten) | |
 | W2 | `recommend()` | erledigt als Variante M2 Hybrid | `betterbasket/recommend.py` |
 | W2 | Zwischenvergleich Baseline gegen ML | erste Fassung für den Recommender | `notebooks/karsten_mvp_durchstich.ipynb` |
 | W3 | App (Streamlit) | Prototyp läuft; Erweiterung „alle Lebensmittel“ und neue Suche lokal bei Karsten | `app/` |
