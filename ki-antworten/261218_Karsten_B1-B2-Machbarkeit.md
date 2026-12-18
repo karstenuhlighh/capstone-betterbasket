@@ -35,6 +35,26 @@ Ziel: Lebensmittelgruppe aus `food_groups_tags` (44 Klassen, grob 11). Eingabe: 
 - **Häufigste Fehler:** Fleisch gegen Wurst, Schokolade gegen Süßwaren.
 - **Justus' 737 Vergleichsgruppen** (ein Testlauf): exakt bestenfalls 50 %, die richtige Gruppe unter den **Top 3 in 72 %**. Als einzige Gruppe für den Recommender reicht das nicht. Mit drei Vorschlägen (die App sucht in allen dreien oder lässt den Nutzer bestätigen) wird es brauchbar.
 
+### So berechnet B1 die Gruppe
+
+1. **Trainingsdaten:** 111.980 deutsche Produkte, bei denen Gruppe, Name und alle Nährwerte bekannt sind. Die Gruppe ist die richtige Antwort, aus der das Modell lernt.
+2. **Aus dem Namen werden Zahlen (TF-IDF):** Der Name wird in Wörter und in kurze Buchstabenfolgen zerlegt, aus „Haferflocken“ etwa „ha“, „haf“, „hafe“ usw. So erkennt das Modell auch „Hafer-Knusper“ oder Tippfehler. Jede Folge bekommt ein Gewicht: hoch, wenn sie selten und typisch ist („skyr“), niedrig, wenn sie überall vorkommt („bio“, „classic“).
+3. **Nährwerte dazu:** Jeder der sieben Werte wird in 20 gleich große Bereiche geteilt (Quantile), etwa „Zucker sehr hoch“ oder „Fett niedrig“. Jeder Bereich wird ein Ja/Nein-Merkmal. So kann auch ein lineares Modell lernen, dass „viel Zucker“ zu Süßwaren passt.
+4. **Das Modell lernt Gewichte:** Lineare SVM bzw. logistische Regression lernt für jede Gruppe, welche Merkmale dafür und welche dagegen sprechen. „skyr“ spricht für Milchprodukte, „Zucker sehr hoch“ für Süßwaren, „Salz hoch und Eiweiß hoch“ für Wurst.
+5. **Vorhersage:** Für ein neues Produkt rechnet das Modell je Gruppe eine Punktzahl und nimmt die höchste. Die logistische Regression liefert zusätzlich eine Wahrscheinlichkeit (wie sicher sie ist), daraus kommen Sicherheits-Schwelle und Top 3.
+6. **Test:** fünfmal trainieren und testen, jeweils auf Marken, die das Modell nie gesehen hat.
+
+### Was B1 uns bringt
+
+| Nutzen | Wie groß |
+|---|---|
+| **Mehr Produkte im Recommender:** 77.587 Produkte haben Nährwerte, aber keine Gruppe. Ohne Gruppe findet der Recommender keine Vergleichsprodukte. | Mit Sicherheit ab 0,8 bekommen 37.319 davon eine Gruppe. |
+| **Vorschlagsliste für feine Gruppen:** Die App fragt „Skyr, Joghurt oder Quark?“ oder sucht in allen drei Gruppen. | richtige Gruppe in 72 % unter den Top 3 |
+| **Zweites vollständiges Modell fürs Projekt:** Baseline, drei Algorithmen, Kreuzvalidierung nach Marke, Ablation | Nährwerte bringen +6 Prozentpunkte |
+| Gruppe als Zulieferer für B2 | getestet, bringt nichts (siehe Kette B1 → B2) |
+
+**Einordnung:** B1 ist ein Helfer, kein Kernmodell. Der Nutzen hängt daran, dass der Recommender mit groben Gruppen oder einer Vorschlagsliste arbeiten kann. Wie gut er dann empfiehlt, ist nicht getestet. Die 94 % bei hoher Sicherheit gelten für die Testdaten. Die Produkte ohne Gruppe sind schwerer (nur 48 % erreichen die Schwelle, im Test 67 %), dort zeigt erst die Stichprobe von Hand die echte Trefferquote.
+
 ## B2 Ballaststoffe schätzen
 
 Ziel: `fiber_100g`, nur echte Angaben (102.137 plausible Produkte). Eingabe: sieben Kern-Nährwerte, Lebensmittelgruppe (falls bekannt), **Energielücke**. Zu schätzen wären 88.067 Produkte mit Nährwerten, aber ohne Ballaststoffe.
@@ -87,7 +107,7 @@ Ein lineares Modell schafft es nicht besser als der Kategorie-Median, weil die Z
 
 ### Kette B1 → B2: hilft die vorhergesagte Gruppe?
 
-Getestet am 18.12. nachmittags. B1 (Name + Nährwerte) wurde in jedem Durchgang nur auf Marken trainiert, die nicht im B2-Testteil vorkommen.
+Getestet am 18.12. nachmittags, Skript `eda/karsten_kette_b1_b2.py`. B1 (Name + Nährwerte) wurde in jedem Durchgang nur auf Marken trainiert, die nicht im B2-Testteil vorkommen.
 
 | Echter Fall: Testprodukte ohne Gruppe (34 %) | MAE ohne Gruppe | MAE alle |
 |---|---|---|
@@ -123,7 +143,7 @@ Getestet nur auf deutschen Produkten, ausländische Produkte von Marken aus dem 
 
 ## Nebenbefunde zu den Daten
 
-- **Mehr deutsche Produkte im Rohexport:** Unser Filter „Land = Deutschland“ ist lückenhaft. Nimmt man Produkte aus Österreich/Schweiz und Produkte mit deutscher EAN (400 bis 440) dazu, wächst Justus' bereinigter Datensatz (seine Filterkette nachgespielt) von rund 93.000 auf rund 114.000 (AT/CH) bzw. 135.000 (+ deutsche EAN), also um bis zu 46 %. Haken: Deutsche EAN heißt nicht sicher „in Deutschland verkauft“ (z. B. Lidl-Produkte mit Packungen je Land).
+- **Mehr deutsche Produkte im Rohexport:** Unser Filter „Land = Deutschland“ ist lückenhaft. Nimmt man Produkte aus Österreich/Schweiz und Produkte mit deutscher EAN (400 bis 440) dazu, wächst Justus' bereinigter Datensatz (seine Filterkette nachgespielt) von rund 93.000 auf rund 114.000 (AT/CH) bzw. 135.000 (+ deutsche EAN), also um bis zu 46 % (Skript `eda/karsten_filterkette_at_ch.py`). Haken: Deutsche EAN heißt nicht sicher „in Deutschland verkauft“ (z. B. Lidl-Produkte mit Packungen je Land).
 - **„Zubereitet“-Werte fehlen bewusst:** Bei rund 1.000 Produkten (z. B. Nesquik, Instantsuppen) gibt es Nährwerte nur für das zubereitete Produkt. `build_off_de.py` liest nur „wie verkauft“. Das ist richtig so, beides zu mischen wäre nicht vergleichbar.
 - **Zum Ziel „alle 418.810 Produkte“:** 223.840 Produkten fehlen Kernwerte. Davon haben 186.481 weder Zutaten noch ein Zutaten- oder Nährwertfoto. Über Bilderkennung und Schätzung erreichbar sind realistisch rund 37.000.
 
