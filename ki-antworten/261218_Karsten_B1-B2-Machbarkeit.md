@@ -55,6 +55,36 @@ Ziel: `fiber_100g`, nur echte Angaben (102.137 plausible Produkte). Eingabe: sie
 - **Verdächtige Nullen** (969, z. B. Brot mit 0 g) ändern das Ergebnis kaum.
 - Justus' 1,57 g für den Gruppen-Median sind auf seinem Datensatz und ohne Trennung nach Marke gemessen, also nicht direkt vergleichbar.
 
+### So schätzt das Modell die Ballaststoffe
+
+**Kern: die Energielücke.** Auf jeder EU-Packung stehen Energie, Fett, Kohlenhydrate und Eiweiß. Die Umrechnung ist fest: Kohlenhydrate und Eiweiß 4 kcal je g, Fett 9 kcal je g, **Ballaststoffe 2 kcal je g**. Ballaststoffe zählen zur angegebenen Energie, aber nicht zu den Kohlenhydraten. Rechnet man die Energie aus Kohlenhydraten, Eiweiß und Fett nach, bleibt ein Rest, der zu einem guten Teil aus Ballaststoffen stammt.
+
+Beispiel Haferflocken (typische Packungswerte je 100 g):
+
+| | Wert | Energie |
+|---|---|---|
+| Kohlenhydrate | 58,7 g × 4 | 234,8 kcal |
+| Eiweiß | 13,5 g × 4 | 54,0 kcal |
+| Fett | 7,0 g × 9 | 63,0 kcal |
+| Summe berechnet | | 351,8 kcal |
+| angegeben | | 372 kcal |
+| **Lücke** | | **20,2 kcal ÷ 2 ≈ 10 g Ballaststoffe** (auf der Packung: rund 10 g) |
+
+**Warum es trotzdem ein Modell braucht:** Die Lücke ist verrauscht.
+- Hersteller runden („7 g“ statt 6,8 g), schon das verschiebt die Lücke um mehrere kcal.
+- Andere Stoffe haben eigene Energiewerte: Zuckeralkohole (zuckerfreie Bonbons), Alkohol, Fruchtsäuren.
+- Manche Hersteller rechnen mit leicht anderen Faktoren.
+
+Das Modell bekommt deshalb die Lücke **zusammen mit** allen sieben Nährwerten und der Lebensmittelgruppe und lernt aus 102.137 Produkten mit echter Angabe, wann die Lücke verlässlich ist. Etwa: „Lücke groß, viele Kohlenhydrate, Müsli: Lücke glauben.“ Oder: „Lücke groß, Süßwaren, kaum Kohlenhydrate: eher Zuckeralkohol, Lücke nicht glauben.“
+
+**Die beiden besten Modelle:**
+- **Gradient Boosting:** 400 kleine Entscheidungsbäume hintereinander. Ein Baum ist eine Kette von Ja/Nein-Fragen („Lücke über 15 kcal? Kohlenhydrate über 50 g?“), jeder neue Baum korrigiert die Fehler der vorherigen.
+- **k-Nächste-Nachbarn:** sucht die 15 Produkte mit den ähnlichsten Nährwerten und nimmt deren durchschnittlichen Ballaststoffgehalt.
+
+Ein lineares Modell schafft es nicht besser als der Kategorie-Median, weil die Zusammenhänge nicht geradlinig sind (siehe Zuckeralkohole).
+
+**Satz für die Präsentation:** Das Modell entdeckt keinen geheimen Zusammenhang. Es nutzt eine Kennzeichnungsregel und lernt, wie verrauscht die Angaben in der Praxis sind. Das offen zu sagen, macht das Ergebnis glaubwürdiger.
+
 ### Helfen mehr Daten aus anderen Ländern?
 
 Getestet nur auf deutschen Produkten, ausländische Produkte von Marken aus dem Test-Fold ausgeschlossen.
