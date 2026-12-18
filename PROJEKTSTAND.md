@@ -1,87 +1,121 @@
 # BetterBasket: Wo wir stehen
 
-Stand: Donnerstag, 17.12.2026, Tag 4 von 15 laut Zeitplan (Woche 1)
+Stand: Freitag, 18.12.2026, Tag 5 von 15 laut Zeitplan (Ende Woche 1)
 
-Quellen: alle Dateien in `ki-antworten/` (Baseline, Pipeline-Review, nächster Schritt, Gantt-Chart), die EDAs von Andi (`eda-andi`) und Justus (`justus_eda`) und der Prototyp auf `main`.
+## So pflegen wir diese Datei
+
+- **Automatisch:** Die Tabelle „KI-Antworten“ erzeugt `uv run python scripts/ki_uebersicht.py` aus den Dateiköpfen in `ki-antworten/`. Nach neuen Antworten oder Statusänderungen einmal ausführen, nicht von Hand ändern.
+- **Von Hand:** alles andere. Entscheidungen mit Datum eintragen, erledigte Punkte abhaken, Stand-Datum oben anpassen.
+- **Status einer Antwort** im Dateikopf pflegen: `offen`, `übernommen` oder `verworfen`.
 
 ## Kurzfassung
 
-- **Woche 1 ist inhaltlich fast fertig.** Daten, EDA, Kennzahlen und Baselines stehen.
-- **Teile von Woche 2 und 3 gibt es schon als Prototyp:** KNN in der Gruppe, `recommend()`, Vergleich Baseline gegen Modell, Streamlit-App.
-- **Der Engpass sind Entscheidungen, nicht Code.** Vor allem: Was heißt „besser“, und gehören Nährwerte in die Ähnlichkeit?
-- **Unsere Arbeit liegt verstreut:** zwei Branches sind nicht gemergt, eine Erweiterung des Prototyps liegt nur lokal bei Karsten.
+- **Der Coach (Maxi) sieht ein ML-Kernmodell als Pflicht:** Der Recommender allein „rutscht zurück ins Filtern“. Empfohlen: NOVA aus Nährwerten und Produktname oder Nährwerte aus Zutaten als Kernmodell, Recommender oder Clustering als Produktschicht.
+- **Zwei Vorschläge, wie das aussieht:** Justus macht das NOVA-Modell zum „besser“-Teil des Recommenders (Ziel, Erklärung, Auswertung). Andi schlägt vor, das Projekt umzudrehen: „NutriFill“ vervollständigt fehlende Produktdaten per ML, BetterBasket läuft als Anwendung obendrauf.
+- **Woche 1 ist erledigt:** Daten, EDA, Kennzahlen, Baselines und ein laufender Prototyp.
+- **Justus' Bereinigung ist auf `main`** (Pull Request #1, 17.12.). Andis EDA liegt noch auf dem Branch `eda-andi`. Karstens Prototyp-Erweiterung (alle Lebensmittel, neue Suche) liegt noch lokal.
+
+## Wer macht was
+
+| Person | Aufgabe | Stand |
+|---|---|---|
+| Andi | B3 Verarbeitungsgrad (NOVA) aus Nährwerten, B7 Datenfehler finden | gestartet 18.12. |
+| Karsten | Arbeitsgrundlage (dieser Ordner, Übersicht), danach Produktschicht und B2 Ballaststoffe | Vorschlag |
+| Justus | Kalibrierung und SHAP für das NOVA-Modell, eventuell B1 Kategorie | Vorschlag, Justus ist am 18.12. vormittags nicht da |
+
+Bezeichnungen B1 bis B7 siehe `ki-antworten/261217_Karsten_ML-Use-Cases.md`.
+
+## Getroffene Entscheidungen
+
+| Datum | Entscheidung | Wer |
+|---|---|---|
+| 17.12.2026 | Justus' Bereinigung (`data/off_de_clean.parquet`, 737 Vergleichsgruppen) ist gemeinsame Datenbasis auf `main` | Justus (Pull Request #1) |
+| 18.12.2026 | `ki-antworten/` einheitlich benannt (`JJMMTT_Person_Thema`), Status `verworfen` ergänzt, Übersicht per Skript | Karsten |
+
+Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
+
+## Offene Entscheidungen fürs Team
+
+0. **Grundausrichtung (neu, wichtigste):** BetterBasket mit NOVA-Modell als Kern (Justus, Maxi) oder NutriFill als Hauptprojekt mit BetterBasket als Anwendung (Andi)? Beide haben ein echtes ML-Kernmodell; der Unterschied ist, was wir als Nutzen verkaufen.
+1. **Was heißt „besser“?** Inzwischen drei Kandidaten: Nutzerziel (ein Nährwert, Prototyp), Justus' Nährwert-Maß V1, NOVA-Wahrscheinlichkeit aus dem Modell. Vorschlag: alle drei als Auswahl in der App.
+2. **Nährwerte in der Ähnlichkeit?** Prototyp: nein. Justus: ja. Kompromiss: alle außer dem Ziel-Nährwert, als Variante messen.
+3. **Clustering?** Als Vergleichsansatz und für Health-Washing (Maxi, Idee 4), nicht als Schritt vor KNN.
+4. **Datenbasis für die Präsentation:** alle Lebensmittel mit Justus' Gruppen oder wenige handgeprüfte Gruppen?
+5. **Kollateralschaden in die Sortierung?** Heute nur ein Hinweis.
+6. **Filter vegan und Allergene:** nur mit positivem Nachweis oder weglassen?
+7. **Persönliche Angaben und Proteinqualität:** streichen oder begründen?
+8. **Kursvorgabe „drei Algorithmen mit Kreuzvalidierung“:** Laut Maxi ist ein ML-Kernmodell gewünscht; ob die Vorgabe genau so gilt, ist noch zu bestätigen.
+
+## KI-Antworten
+
+<!-- KI-UEBERSICHT:START -->
+10 Dateien (8 offen). Automatisch erzeugt mit `scripts/ki_uebersicht.py`, nicht von Hand ändern.
+
+| Datum | Person | Frage bzw. Inhalt | Thema | Status |
+|---|---|---|---|---|
+| 14.12.2026 | Justus | [Zeitplan Gantt](ki-antworten/261214_Justus_Zeitplan-Gantt.pdf) | Anhang | – |
+| 14.12.2026 | Karsten | [Was nehmen wir als Baseline für den Recommender?](ki-antworten/261214_Karsten_Baseline.md) | Evaluation | offen |
+| 14.12.2026 | Karsten | [Passt unser Pipeline-Diagramm (Nutzerprofil, Clustering, KNN, Ranking, Top 5)?](ki-antworten/261214_Karsten_Pipeline-Review.md) | Konzept | offen |
+| 17.12.2026 | Justus | [Wie messen wir "besser"? Eigenes Maß aus allen Makronährstoffen (Kalorien, Zucker, Fette, Salz, Ballaststoffe, Eiweiß), gesunde belohnen, ungesunde bestrafen.](ki-antworten/261217_Justus_Mass-fuer-besser.md) | Modell | offen |
+| 17.12.2026 | Justus | [Der reine NOVA-Ansatz geht noch zu wenig in die Tiefe. Wie könnte man ihn gut mit unserem Recommender-System verknüpfen?](ki-antworten/261217_Justus_NOVA-Projekterweiterung.md) | Modell | offen |
+| 17.12.2026 | Justus | [Wie wäre der nächste Schritt für ein Recommendation System?](ki-antworten/261217_Justus_Naechster-Schritt-Recommender.md) | Modell | offen |
+| 17.12.2026 | Justus | [Pipeline Struktur](ki-antworten/261217_Justus_Pipeline-Struktur.pdf) | Anhang | – |
+| 17.12.2026 | Karsten | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261217_Karsten_ML-Use-Cases.md) | Modell | offen |
+| 18.12.2026 | Andi | [Wir laufen mit BetterBasket Gefahr, eher eine Datenanalyse als ein Data-Science-Projekt zu bauen. Welche andere Value Proposition auf Basis von Open Food Facts erlaubt echte Machine-Learning-Modelle mit spannendem Nutzen?](ki-antworten/261218_Andi_Neue-Value-Proposition.md) | Konzept | offen |
+| 18.12.2026 | Maxi | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261218_Maxi_ML-Ideen.md) | Modell | offen |
+<!-- KI-UEBERSICHT:ENDE -->
+
+**Kernaussagen der neueren Antworten**
+
+- **ML-Use-Cases (Karsten, 17.12.):** Kandidaten mit Zielvariable bewertet; Nutri-Score, Eco-Score und vegan ausgeschlossen wegen Data Leakage. Favoriten: Kategorie, Ballaststoffe, NOVA, Ersatzpaare als Testmaßstab, Clustering.
+- **ML-Ideen (Maxi, 18.12.):** Vier Prüffragen je Idee, Blickwinkel „fehlende Daten“, NOVA als stärkste Idee (FoodProX, Nature Communications 2023), Train/Test nach Marke trennen.
+- **NOVA-Projekterweiterung (Justus, 17.12.):** NOVA-Wahrscheinlichkeit als „besser“-Achse, Kalibrierung, SHAP-Erklärungen, Ablation A (Nährwerte) / B (plus Kategorie) / C (plus Zutaten), Halbtages-Check Baseline gegen A.
+- **Maß für „besser“ (Justus, 17.12.):** V1 aus vier Strafen und drei Belohnungen mit gleichem Gewicht, Rangkorrelation 0,75 mit dem Nutri-Score.
+- **Neue Value Proposition (Andi, 18.12.):** NutriFill (Daten vervollständigen) als Hauptprojekt, DataGuard (Fehler finden) davor, BetterBasket als Anwendung; nur rund 20.000 Produkte haben Zutaten ohne Nährwerte.
 
 ## Abgleich mit dem Zeitplan (Gantt-Chart)
 
 | Woche | Aufgabe | Stand | Wo |
 |---|---|---|---|
-| W1 | Scope, Aufgabe, Rollen | erledigt, Rollen A/B/C noch nicht namentlich verteilt | Capstone-Sheet |
-| W1 | Daten laden und bereinigen | erledigt, zweimal: Prototyp-Regeln (3 Gruppen) und Justus' Bereinigung (92.924 Produkte) | `betterbasket/data.py`, `justus_eda` |
-| W1 | EDA | erledigt, von allen dreien | `eda/`, `eda-andi`, `justus_eda` |
-| W1 | Metriken definieren | erledigt: Abdeckung, Trefferquote, Verbesserung, Ähnlichkeit, Kollateralschaden | `betterbasket/evaluate.py` |
+| W1 | Scope, Aufgabe, Rollen | erledigt; Grundausrichtung nach Coach-Feedback neu offen (Entscheidung 0) | Capstone-Sheet |
+| W1 | Daten laden und bereinigen | erledigt: Justus' Bereinigung (92.924 Produkte) auf `main` | `data/off_de_clean.parquet`, `04_eda_justus.ipynb` |
+| W1 | EDA | erledigt, von allen dreien; Andis Notebook noch auf Branch | `eda/`, `04_eda_justus.ipynb`, Branch `eda-andi` |
+| W1 | Metriken definieren | erledigt für den Recommender | `betterbasket/evaluate.py` |
 | W1 | Baseline (regelbasiert) | erledigt: B0 Nutri-Score, B1 nur Ziel, M1 nur Ähnlichkeit | `betterbasket/recommend.py` |
-| W1 | Profil-Schema und Filterlogik | teilweise: 6 Ziele ja; vegan- und Allergenfilter offen | |
-| W2 | Feature-Pipeline (Nährwerte, Zutaten-NLP) | teilweise: TF-IDF auf Name und Zutaten; Nährwerte bewusst nicht in der Ähnlichkeit (siehe Entscheidung 2) | `betterbasket/similarity.py` |
-| W2 | Clustering | offen (siehe Entscheidung 3) | |
+| W1 | Profil-Schema und Filterlogik | teilweise: 6 Ziele ja, vegan- und Allergenfilter offen | |
+| W2 | Feature-Pipeline | teilweise: TF-IDF auf Name und Zutaten | `betterbasket/similarity.py` |
+| W2 | Clustering | offen (Entscheidung 3) | |
 | W2 | KNN und Gewichte tunen | KNN erledigt, Tuning offen | |
-| W2 | Proteinqualität | offen; laut EDA nur bei Protein-Riegeln aussagekräftig | `eda/karsten_zutaten_merkmale.ipynb` |
-| W2 | `recommend()` (Filter und Score) | erledigt als Variante M2 Hybrid | `betterbasket/recommend.py` |
-| W2 | Zwischenvergleich Baseline gegen ML | erste Fassung erledigt | `notebooks/karsten_mvp_durchstich.ipynb` |
-| W3 | App (Streamlit) | Prototyp läuft; UI-Entwurf liegt vor | `app/` |
-| W3 | Finale Evaluation, Ablationen | Ablationen angelegt (B1, M1), Handbewertung offen | |
+| W2 | Kernmodell (NOVA o. ä.) | gestartet (Andi) | |
+| W2 | `recommend()` | erledigt als Variante M2 Hybrid | `betterbasket/recommend.py` |
+| W2 | Zwischenvergleich Baseline gegen ML | erste Fassung für den Recommender | `notebooks/karsten_mvp_durchstich.ipynb` |
+| W3 | App (Streamlit) | Prototyp läuft; Erweiterung „alle Lebensmittel“ und neue Suche lokal bei Karsten | `app/` |
+| W3 | Finale Evaluation, Ablationen | offen | |
 | W3 | Tests, Randfälle, README | README erledigt, Tests offen | `app/README.md` |
 | W3 | Präsentation, Demo | offen | |
 
-## Was die KI-Antworten empfehlen, und was davon umgesetzt ist
-
-**Baseline (Karsten):** Jede Baseline an zwei Dingen messen, nämlich Ziel verbessert und taugt als Ersatz. Empfohlen: Zufall, Nutri-Score, nur Ziel, nur Ähnlichkeit.
-- Umgesetzt: Nutri-Score (B0), nur Ziel (B1), nur Ähnlichkeit (M1).
-- Offen: Zufalls-Baseline, Blindtest mit 20 Fällen.
-
-**Pipeline-Review (Karsten):**
-1. Clustering plus KNN hintereinander ist doppelt: Im Prototyp ersetzt die Produktgruppe das Clustering.
-2. Persönliche Angaben ändern beim Einzelprodukt wenig: noch nicht eingebaut, Entscheidung offen.
-3. Gewichtung offenlegen: erledigt, jede Empfehlung zeigt ihren Grund („Zucker −45 %, Ähnlichkeit 0,62“).
-4. Block Evaluation fehlt: erledigt (`evaluate.py`).
-5. „Deine Wahl ist schon gut“: erledigt. Portionen bzw. je 100 kcal: offen.
-
-**Nächster Schritt (Justus):** Erst „besser“ klären, dann Baseline, KNN in der Gruppe, Vergleich.
-- Baseline, KNN und Vergleich gibt es schon im Prototyp (B0, M2, `evaluate.py`).
-- Neu und sinnvoll: die Qualitätsmarker `energy_suspect` (ausschließen) und `ing_low_quality` (Zutaten geringer gewichten).
-- Abweichend: „besser“ als Nutri-Score/NOVA statt Nutzerziel, Nährwerte in der Ähnlichkeit (Entscheidungen 1 und 2).
-
 ## Wichtige Befunde aus den EDAs
 
-- **Datenmenge:** Von 430.646 Produkten bleiben mit vollständigen, plausiblen Nährwerten, Kategorie und Zutaten rund 93.000 bis 97.000 übrig (Andi und Justus kommen unabhängig auf ähnliche Zahlen).
-- **Gruppen:** Justus' automatische Vergleichsgruppen (737 Gruppen, mindestens 50 Produkte) senken die Nährwert-Streuung auf etwa 0,4 bis 0,6. Einzelne Gruppen sind gemischt (Käse, Bonbons).
-- **Filter:** Leeres Allergenfeld heißt nicht „frei davon“. Vegan/vegetarisch ist nur für einen Teil bekannt (Andi, Karsten).
-- **Nutri-Score:** fehlt bei vielen Produkten, eignet sich aber als Prüfmaßstab (Andi).
-- **Zutaten-Merkmale:** Vollkorn bringt bei Müsli keinen Unterschied, Süßstoff ist mit Zucker redundant, Proteinquelle nur bei Protein-Riegeln relevant (Karsten).
-- **Prototyp über alle Lebensmittel** (lokal bei Karsten, noch nicht im Repo): M2 deckt 86 % der Fälle ab, Verbesserung im Median 63 %, aber 44 % der Empfehlungen haben einen Kollateralschaden.
-
-## Offene Entscheidungen fürs Team
-
-1. **Was heißt „besser“?** Nutzerziel (weniger Zucker, mehr Protein …), allgemeiner Score (Nutri-Score, NOVA) oder beides als Auswahl?
-2. **Nährwerte in der Ähnlichkeit?** Prototyp: nein, sonst fallen gerade die besseren Produkte heraus. Justus: ja. Kompromiss: alle Nährwerte außer dem Ziel-Nährwert.
-3. **Clustering?** Zeitplan, Andi und Justus sehen es vor; Pipeline-Review hält es neben Gruppen plus KNN für doppelt. Möglicher Mittelweg: Clustering nur als Vergleichsansatz oder zum Teilen gemischter Gruppen (Käse, Bonbons).
-4. **Datenbasis für die Präsentation:** 3 Gruppen (stabil, handgeprüft) oder alle Lebensmittel mit Justus' Gruppen (breiter, mehr Ausreißer)?
-5. **Kollateralschaden in die Sortierung?** Heute nur ein Hinweis; ein Kokos-Joghurt mit fünfmal mehr gesättigtem Fett landete auf Platz 1.
-6. **Filter vegan und Allergene:** nur mit positivem Nachweis (sicher, weniger Treffer) oder weglassen?
-7. **Persönliche Angaben und Proteinqualität:** im Zeitplan, laut Review bzw. EDA für den MVP wenig Nutzen. Streichen oder begründen?
-8. **Pflicht aus dem Kurs:** Gelten „mindestens drei Algorithmen mit Kreuzvalidierung“ auch fürs Capstone? Beim Coach klären.
+- **Datenmenge:** Von 430.646 Produkten bleiben mit vollständigen, plausiblen Nährwerten, Kategorie und Zutaten rund 93.000 übrig.
+- **Lücken:** Zutaten fehlen bei rund 71 %, Nährwerte bei rund 45 bis 54 %, Kategorien bei rund 54 %. Nur rund 20.000 Produkte haben Zutaten ohne Nährwerte (Andi).
+- **Ballaststoffe:** fehlen in Justus' Datensatz bei 28.392 Produkten (31 %), gefüllt mit dem Gruppen-Median (Fehler 1,57 g). Das ist die Baseline für B2.
+- **Gruppen:** Justus' Vergleichsgruppen senken die Nährwert-Streuung auf etwa 0,4 bis 0,6; einzelne Gruppen sind gemischt (Käse, Bonbons, Natur- und Frucht-Skyr).
+- **Filter:** Leeres Allergenfeld heißt nicht „frei davon“.
+- **Zutatentext enthält HTML** (`<span class="allergen">`), vor jeder Textverarbeitung entfernen.
+- **Prototyp über alle Lebensmittel** (lokal bei Karsten): M2 deckt 86 % ab, Verbesserung im Median 63 %, aber 44 % Kollateralschaden.
 
 ## Aufräumen im Repo
 
-- Andis Branch `eda-andi` und Justus' Branch `justus_eda` nach `main` bringen. Notebooks dabei nach `eda/` verschieben.
-- Justus' `CLAUDE.md` gilt nach dem Merge für alle Claude-Sessions im Repo. Bewusst entscheiden.
-- Karstens Erweiterung „Alle Lebensmittel“ committen, sobald `off_de_clean.parquet` auf `main` ist.
-- Rollen A (Daten), B (Modell), C (Produkt) aus dem Gantt-Chart namentlich verteilen.
+- [ ] Andis Branch `eda-andi` per Pull Request nach `main`; Notebooks nach `eda/` verschieben
+- [ ] Karstens Prototyp-Erweiterung (alle Lebensmittel, neue Suche) committen
+- [ ] Justus' `CLAUDE.md` gilt seit dem Merge für alle Claude-Sessions im Repo: bewusst bestätigen
+- [ ] Rollen A (Daten), B (Modell), C (Produkt) aus dem Gantt-Chart namentlich verteilen
+- [x] Justus' Branch gemergt (17.12.)
+- [x] `ki-antworten/` einheitlich benannt (18.12.)
 
-## Vorschlag für die nächsten Schritte
+## Nächste Schritte
 
-1. Entscheidungen 1 bis 4 gemeinsam treffen (30 Minuten reichen).
-2. Branches mergen, damit alle auf demselben Stand arbeiten.
-3. Handbewertung starten: 30 Produkte, je Empfehlung „taugt als Ersatz? ja/nein“. Das ist die Kennzahl, die uns noch fehlt.
-4. Danach Clustering und Tuning, je nach Entscheidung 3.
-
-Hinweis: Im Pipeline-Review steht „PM-Meeting 19.12.“. Der 19.12.2026 ist ein Samstag, gemeint ist vermutlich Freitag, der 18.12.
+1. Entscheidung 0 (Grundausrichtung) und 1 (was heißt „besser“) gemeinsam treffen.
+2. Halbtages-Check NOVA: Baseline gegen Modell aus Nährwerten (und Nährwerte plus Name), Kreuzvalidierung nach Marke.
+3. Ersatzpaare als Testset bereinigen und den Recommender damit bewerten.
+4. Danach Kalibrierung, SHAP, Clustering, je nach Entscheidungen.

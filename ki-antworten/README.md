@@ -5,7 +5,12 @@ Die Seite **https://karstenuhlighh.github.io/capstone-betterbasket/** zeigt je F
 
 ## Eine Antwort hinzufügen
 
-Eine Datei pro Antwort in diesem Ordner anlegen, Name: `<frage-id>__<person>.md`, z. B. `baseline__andi.md`.
+Eine Datei pro Antwort in diesem Ordner anlegen, Name: `JJMMTT_Person_Thema.md`, z. B. `261218_Andi_Baseline.md`.
+
+- **JJMMTT:** Datum der Antwort, so sortiert sich der Ordner von selbst chronologisch.
+- **Person:** `Karsten`, `Andi`, `Justus` (oder z. B. `Maxi` für den Coach), groß geschrieben.
+- **Thema:** kurz, Wörter mit Bindestrich, ohne Umlaute, z. B. `NOVA-Projekterweiterung`.
+- PDFs und andere Anhänge folgen demselben Schema.
 
 ```markdown
 ---
@@ -31,15 +36,17 @@ Hier die Antwort der KI (Markdown, gerne unverändert einfügen).
 | `ki` | z. B. `Claude`, `ChatGPT`, `Codex` |
 | `thema` | `Daten`, `Modell`, `Evaluation`, `App`, `Konzept`, `Präsentation`, `Sonstiges` |
 | `datum` | `JJJJ-MM-TT` |
-| `status` | `offen` oder `übernommen` (die Gruppe hat sich für diese Antwort entschieden) |
+| `status` | `offen`, `übernommen` (die Gruppe folgt dieser Antwort) oder `verworfen` (bewusst nicht weiter verfolgt) |
 
 Neue Frage? Erst auf der Seite nachsehen, ob es die `frage_id` schon gibt.
+
+**Übersicht:** `uv run python scripts/ki_uebersicht.py` schreibt die Tabelle aller Antworten in `PROJEKTSTAND.md`. Nach neuen Dateien oder Statusänderungen einmal ausführen.
 Ohne Git: auf github.com im Ordner `ki-antworten` auf **Add file → Create new file** klicken.
 
 ## Text zum Kopieren für Deine KI
 
 > Formatiere Deine letzte Antwort als Markdown-Datei für unser Repo. Beginne mit diesem Kopf und fülle ihn aus:
 > `---` / `frage_id: <kurze-id-mit-bindestrichen>` / `frage: <meine Frage im Wortlaut>` / `person: <karsten|andi|justus>` / `ki: <Dein Name>` / `thema: <Daten|Modell|Evaluation|App|Konzept|Präsentation|Sonstiges>` / `datum: <JJJJ-MM-TT>` / `status: offen` / `---`
-> Darunter Deine Antwort unverändert. Dateiname: `<frage_id>__<person>.md`.
+> Darunter Deine Antwort unverändert. Dateiname: `JJMMTT_Person_Thema.md`.
 
 Codex und Claude Code können die Datei direkt in `ki-antworten/` anlegen und committen.
