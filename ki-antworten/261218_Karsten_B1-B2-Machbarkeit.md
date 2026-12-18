@@ -51,7 +51,7 @@ Ziel: `fiber_100g`, nur echte Angaben (102.137 plausible Produkte). Eingabe: sie
 
 - **Rund 43 % weniger Fehler als die beste Baseline.** Das lineare Modell schlägt die Baselines nicht: Der Zusammenhang ist nicht linear, genau da lohnt ML.
 - **Energielücke:** angegebene Energie minus Energie aus Kohlenhydraten, Eiweiß und Fett. Nach EU-Recht zählen Ballaststoffe mit 2 kcal je g zur Energie, aber nicht zu den Kohlenhydraten. Sie trägt am meisten (ohne sie 1,72 g, die Gruppe allein bringt fast nichts). Kein Leakage, das Merkmal gibt es auch ohne Ballaststoff-Angabe. Aber offen erklären: Das Modell nutzt eine Kennzeichnungsregel, nicht nur Muster.
-- **Ohne bekannte Gruppe** steigt der Fehler von 0,97 g auf 1,63 g. Die Hälfte der zu schätzenden Produkte hat keine Gruppe. Hier könnte B1 die Gruppe liefern (Kette B1 → B2, noch nicht getestet).
+- **Produkte ohne Gruppe** werden schlechter geschätzt (1,63 g gegen 0,97 g mit Gruppe). Das liegt aber kaum an der fehlenden Gruppe, siehe Kette B1 → B2 unten.
 - **Verdächtige Nullen** (969, z. B. Brot mit 0 g) ändern das Ergebnis kaum.
 - Justus' 1,57 g für den Gruppen-Median sind auf seinem Datensatz und ohne Trennung nach Marke gemessen, also nicht direkt vergleichbar.
 
@@ -85,6 +85,25 @@ Ein lineares Modell schafft es nicht besser als der Kategorie-Median, weil die Z
 
 **Satz für die Präsentation:** Das Modell entdeckt keinen geheimen Zusammenhang. Es nutzt eine Kennzeichnungsregel und lernt, wie verrauscht die Angaben in der Praxis sind. Das offen zu sagen, macht das Ergebnis glaubwürdiger.
 
+### Kette B1 → B2: hilft die vorhergesagte Gruppe?
+
+Getestet am 18.12. nachmittags. B1 (Name + Nährwerte) wurde in jedem Durchgang nur auf Marken trainiert, die nicht im B2-Testteil vorkommen.
+
+| Echter Fall: Testprodukte ohne Gruppe (34 %) | MAE ohne Gruppe | MAE alle |
+|---|---|---|
+| ohne Kette (Gruppe bleibt „unbekannt“) | **1,63 g** | 1,19 g |
+| B1-Gruppe für alle ohne Gruppe | 1,65 g | 1,20 g |
+| B1-Gruppe nur ab Sicherheit 0,6 | 1,64 g | 1,20 g |
+
+| Simulation: Testprodukte mit Gruppe | MAE |
+|---|---|
+| echte Gruppe | 0,97 g |
+| von B1 vorhergesagte Gruppe | 0,98 g |
+| Gruppe versteckt | 1,08 g |
+
+- **Die Kette bringt B2 nichts.** B1 ersetzt die Gruppe zwar fast perfekt (0,98 g gegen 0,97 g, B1 trifft hier 84 %), aber die Gruppe ist für B2 nur rund 0,1 g wert.
+- **Korrektur einer früheren Annahme:** Den Unterschied zwischen Produkten mit und ohne Gruppe (0,97 g gegen 1,63 g) hatte ich der fehlenden Gruppe zugeschrieben. Nur etwa 0,1 g gehen darauf zurück. Der Rest liegt an den Produkten selbst, vermutlich andere Produkte oder schlechter gepflegte Einträge (nicht geprüft).
+
 ### Helfen mehr Daten aus anderen Ländern?
 
 Getestet nur auf deutschen Produkten, ausländische Produkte von Marken aus dem Test-Fold ausgeschlossen.
@@ -111,11 +130,11 @@ Getestet nur auf deutschen Produkten, ausländische Produkte von Marken aus dem 
 ## Vorschlag (nicht entschieden)
 
 - **B2 als ML-Kernmodell.** Erfüllt die Kursvorgabe (Baseline, drei Algorithmen, Kreuzvalidierung, Ablationen) und macht das Ziel „mehr Ballaststoffe“ für alle Produkte erst möglich. Auch der Nutri-Score braucht seit 2023 die Ballaststoffe.
-- **B1 als Zulieferer:** Gruppe für B2 und Vorschlagsliste (Top 3) für den Recommender.
+- **B1 als Helfer für den Recommender:** Vorschlagsliste (Top 3) für Produkte ohne Gruppe. Als Zulieferer für B2 lohnt B1 nicht (Kette getestet, kein Gewinn).
 
 ## Nächste Schritte
 
-1. Kette B1 → B2: senkt die vorhergesagte Gruppe den Fehler bei Produkten ohne Gruppe?
+1. B2: prüfen, was Produkte ohne Gruppe schwerer macht (mehr Nullen, Tippfehler, verrauschtere Energielücke?).
 2. Stichprobe von Hand für B1: 200 bis 300 Produkte aus der Vorhersagemenge, zu dritt etwa eine Stunde.
 3. B2: Lernkurve, Hyperparameter tunen, eventuell AT/CH als Trainingsdaten testen.
 

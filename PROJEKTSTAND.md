@@ -47,10 +47,10 @@ Notebook: `eda/karsten_b1_b2_machbarkeit.ipynb`. Datenbasis `data/off_de.parquet
 | Gradient Boosting / k-Nächste-Nachbarn | 1,19 g (rund 43 % weniger) |
 
 - Größter Beitrag: die Energielücke (EU-Regel: Ballaststoffe zählen mit 2 kcal je g zur Energie, nicht zu den Kohlenhydraten). Ohne sie 1,72 g. In der Präsentation offen erklären.
-- Ohne bekannte Gruppe steigt der Fehler von 0,97 g auf 1,63 g. Hier könnte B1 die Gruppe liefern (noch nicht getestet).
+- Produkte ohne Gruppe werden schlechter geschätzt (1,63 g gegen 0,97 g). **Kette B1 → B2 getestet: kein Gewinn** (1,65 g mit B1-Gruppe). B1 ersetzt die Gruppe zwar fast perfekt, aber die Gruppe ist für B2 nur rund 0,1 g wert. Der Rest liegt an den Produkten selbst (Ursache nicht geprüft).
 - Mehr Daten helfen B2 nicht: mit EU-Daten 1,30 g, mit Daten aus USA/Kanada 1,78 g (dort zählen Ballaststoffe zu den Kohlenhydraten).
 
-**Vorschlag (nicht entschieden):** B2 als ML-Kernmodell, B1 als Zulieferer (Gruppe für B2, Vorschlagsliste für den Recommender). Nächste Schritte: Kette B1 → B2 testen, Stichprobe von Hand für B1, Lernkurve und Tuning für B2.
+**Vorschlag (nicht entschieden):** B2 als ML-Kernmodell, B1 als Helfer für den Recommender (Vorschlagsliste mit drei Gruppen), nicht als Zulieferer für B2. Nächste Schritte: prüfen, was Produkte ohne Gruppe für B2 schwerer macht, Stichprobe von Hand für B1, Lernkurve und Tuning für B2.
 
 ## Getroffene Entscheidungen
 
