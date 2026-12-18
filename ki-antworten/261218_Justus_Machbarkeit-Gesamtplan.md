@@ -1,6 +1,6 @@
 ---
 frage_id: machbarkeit-gesamtplan
-frage: "Schritt 1: Datensatz mit ML auffüllen (Kernwerte aus Zutaten, Kategorie aus Zutaten und Name, Ballaststoffe aus Zutaten). Schritt 2: NOVA mit ML auf dem aufgefüllten Datensatz vorhersagen und mit Nutri-Score und persönlichen Präferenzen in einen Recommender einbauen. Ist das mit dem vorhandenen Datensatz machbar, und inwieweit macht das Auffüllen mit ML Sinn?"
+frage: Schritt 1: Datensatz mit ML auffüllen (Kernwerte aus Zutaten, Kategorie aus Zutaten und Name, Ballaststoffe aus Zutaten). Schritt 2: NOVA mit ML auf dem aufgefüllten Datensatz vorhersagen und mit Nutri-Score und persönlichen Präferenzen in einen Recommender einbauen. Ist das mit dem vorhandenen Datensatz machbar, und inwieweit macht das Auffüllen mit ML Sinn?
 person: justus
 ki: Claude
 thema: Konzept
