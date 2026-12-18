@@ -20,10 +20,37 @@ Stand: Freitag, 18.12.2026, Tag 5 von 15 laut Zeitplan (Ende Woche 1)
 | Person | Aufgabe | Stand |
 |---|---|---|
 | Andi | B3 Verarbeitungsgrad (NOVA) aus Nährwerten und B7 Datenfehler finden: Machbarkeit prüfen | 18.12. vormittags |
-| Karsten | B1 Kategorie vorhersagen und B2 Ballaststoffe schätzen: Machbarkeit prüfen | 18.12. vormittags |
+| Karsten | B1 Kategorie vorhersagen und B2 Ballaststoffe schätzen: Machbarkeit prüfen | geprüft 18.12., Ergebnis unten |
 | Justus | Kalibrierung und SHAP für das NOVA-Modell | Vorschlag, Justus ist am 18.12. vormittags nicht da |
 
 Bezeichnungen B1 bis B7 siehe `ki-antworten/261217_Karsten_ML-Use-Cases.md`.
+
+## Zwischenstand B1 und B2 (Karsten, 18.12.)
+
+Notebook: `eda/karsten_b1_b2_machbarkeit.ipynb`. Datenbasis `data/off_de.parquet` (nicht Justus' Datei: Für B1 fehlen dort die Produkte ohne Kategorie, für B2 sind Ballaststoffe teils schon mit dem Median gefüllt). 5-fache Kreuzvalidierung, getrennt nach Marke.
+
+**B1 Kategorie: machbar für grobe Gruppen, als Helfer nützlich.**
+
+| | Ergebnis |
+|---|---|
+| 44 Lebensmittelgruppen, nur Name | 79 % richtig (Baseline „erstes Wort“: 56 %) |
+| 44 Gruppen, Name + Nährwerte | 84 % (nach 11 groben Gruppen: 91 %) |
+| Justus' 737 Vergleichsgruppen (ein Testlauf) | exakt 50 %, richtige Gruppe unter den Top 3: 72 % |
+| 77.587 Produkte ohne Gruppe, mit Nährwerten | 37.319 bekämen eine Gruppe (Sicherheit ab 0,8, im Test 94 % richtig; Stichprobe von Hand steht aus) |
+
+**B2 Ballaststoffe: klar machbar, stärkerer Kandidat.**
+
+| | Fehler (MAE) |
+|---|---|
+| Beste Baseline (Median der feinsten Kategorie) | 2,08 g |
+| Lineares Modell | 2,33 g |
+| Gradient Boosting / k-Nächste-Nachbarn | 1,19 g (rund 43 % weniger) |
+
+- Größter Beitrag: die Energielücke (EU-Regel: Ballaststoffe zählen mit 2 kcal je g zur Energie, nicht zu den Kohlenhydraten). Ohne sie 1,72 g. In der Präsentation offen erklären.
+- Ohne bekannte Gruppe steigt der Fehler von 0,97 g auf 1,63 g. Hier könnte B1 die Gruppe liefern (noch nicht getestet).
+- Mehr Daten helfen B2 nicht: mit EU-Daten 1,30 g, mit Daten aus USA/Kanada 1,78 g (dort zählen Ballaststoffe zu den Kohlenhydraten).
+
+**Vorschlag (nicht entschieden):** B2 als ML-Kernmodell, B1 als Zulieferer (Gruppe für B2, Vorschlagsliste für den Recommender). Nächste Schritte: Kette B1 → B2 testen, Stichprobe von Hand für B1, Lernkurve und Tuning für B2.
 
 ## Getroffene Entscheidungen
 
@@ -49,7 +76,7 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 ## KI-Antworten
 
 <!-- KI-UEBERSICHT:START -->
-10 Dateien (8 offen). Automatisch erzeugt mit `scripts/ki_uebersicht.py`, nicht von Hand ändern.
+12 Dateien (10 offen). Automatisch erzeugt mit `scripts/ki_uebersicht.py`, nicht von Hand ändern.
 
 | Datum | Person | Frage bzw. Inhalt | Thema | Status |
 |---|---|---|---|---|
@@ -62,6 +89,8 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 | 17.12.2026 | Justus | [Pipeline Struktur](ki-antworten/261217_Justus_Pipeline-Struktur.pdf) | Anhang | – |
 | 17.12.2026 | Karsten | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261217_Karsten_ML-Use-Cases.md) | Modell | offen |
 | 18.12.2026 | Andi | [Wir laufen mit BetterBasket Gefahr, eher eine Datenanalyse als ein Data-Science-Projekt zu bauen. Welche andere Value Proposition auf Basis von Open Food Facts erlaubt echte Machine-Learning-Modelle mit spannendem Nutzen?](ki-antworten/261218_Andi_Neue-Value-Proposition.md) | Konzept | offen |
+| 18.12.2026 | Justus | [Kann man die Kernwerte und die Kategorien anhand der Zutatenliste vorhersagen, wenn wir den "vollständigen" Datensatz als Trainingsdaten nehmen?](ki-antworten/261218_Justus_Kernwerte-und-Kategorie-aus-Zutaten.md) | Modell | offen |
+| 18.12.2026 | Karsten | [Taugen B1 (Kategorie vorhersagen) und B2 (Ballaststoffe schätzen) als überwachtes ML-Kernmodell?](ki-antworten/261218_Karsten_B1-B2-Machbarkeit.md) | Modell | offen |
 | 18.12.2026 | Maxi | [Welche echten Machine-Learning-Use-Cases stecken in den Daten (auch Geschmack, Einsatzgebiete, externe Daten), und wie machbar sind sie?](ki-antworten/261218_Maxi_ML-Ideen.md) | Modell | offen |
 <!-- KI-UEBERSICHT:ENDE -->
 
@@ -86,7 +115,7 @@ Inhaltliche Entscheidungen zum Modell sind noch offen, siehe unten.
 | W2 | Feature-Pipeline | teilweise: TF-IDF auf Name und Zutaten | `betterbasket/similarity.py` |
 | W2 | Clustering | offen (Entscheidung 3) | |
 | W2 | KNN und Gewichte tunen | KNN erledigt, Tuning offen | |
-| W2 | Kernmodell (NOVA o. ä.) | Machbarkeit wird geprüft: B3/B7 (Andi), B1/B2 (Karsten) | |
+| W2 | Kernmodell (NOVA o. ä.) | Machbarkeit: B1/B2 geprüft (Karsten), B3/B7 läuft (Andi) | `eda/karsten_b1_b2_machbarkeit.ipynb` |
 | W2 | `recommend()` | erledigt als Variante M2 Hybrid | `betterbasket/recommend.py` |
 | W2 | Zwischenvergleich Baseline gegen ML | erste Fassung für den Recommender | `notebooks/karsten_mvp_durchstich.ipynb` |
 | W3 | App (Streamlit) | Prototyp läuft; Erweiterung „alle Lebensmittel“ und neue Suche lokal bei Karsten | `app/` |
